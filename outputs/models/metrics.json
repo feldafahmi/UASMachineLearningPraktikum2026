@@ -1,0 +1,33 @@
+{
+  "results": {
+    "MLP": {
+      "accuracy": 0.9330666666666667,
+      "precision": 0.31795386158475425,
+      "recall": 0.49453978159126366,
+      "f1": 0.38705738705738707,
+      "auc": 0.8754314236919363,
+      "mcc": 0.36309310790948984,
+      "threshold": 0.8438940644264221
+    },
+    "TabNet": {
+      "accuracy": 0.9261333333333334,
+      "precision": 0.2325315005727377,
+      "recall": 0.3166926677067083,
+      "f1": 0.26816380449141347,
+      "auc": 0.8302552368129965,
+      "mcc": 0.23327828306010834,
+      "threshold": 0.8781497478485107
+    }
+  },
+  "display_names": {
+    "MLP": "MLP",
+    "TabNet": "TabNet-Inspired"
+  },
+  "best_model": "MLP",
+  "class_balance": {
+    "positive": 4272,
+    "total": 100000,
+    "pct": 0.04272
+  },
+  "imbalance_method": "SMOTE (train-only)"
+}

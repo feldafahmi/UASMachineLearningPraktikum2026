@@ -1,0 +1,24 @@
+{
+  "modes": [
+    {
+      "id": "lengkap",
+      "label": "Lengkap",
+      "desc": "Akurasi terbaik, input penuh",
+      "model": "assets/model/MLP.tflite",
+      "contract": "assets/model/preprocessing.json",
+      "fixtures": "assets/model/golden_fixtures.json",
+      "f1": 0.387,
+      "n_features": 56
+    },
+    {
+      "id": "cepat",
+      "label": "Cepat",
+      "desc": "Input lebih sedikit, akurasi lebih rendah",
+      "model": "assets/model/MLP_fast.tflite",
+      "contract": "assets/model/preprocessing_fast.json",
+      "fixtures": "assets/model/golden_fixtures_fast.json",
+      "f1": 0.346,
+      "n_features": 28
+    }
+  ]
+}

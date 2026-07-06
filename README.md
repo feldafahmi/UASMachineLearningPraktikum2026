@@ -194,4 +194,4 @@ Detail lebih lanjut: [`flutter_app/README.md`](flutter_app/README.md) dan [`back
 
 Kelompok 01: 
 1. Faisal Akbar / 187241107
-2. Muhammad Felda Fahmi / 187241107
+2. Muhammad Felda Fahmi / 187241080

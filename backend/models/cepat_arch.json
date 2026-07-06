@@ -1,0 +1,58 @@
+[
+  {
+    "type": "batchnorm",
+    "gamma": "L1_g",
+    "beta": "L1_be",
+    "mean": "L1_m",
+    "var": "L1_v",
+    "epsilon": 0.001
+  },
+  {
+    "type": "dense",
+    "kernel": "L2_k",
+    "bias": "L2_b",
+    "activation": "relu"
+  },
+  {
+    "type": "batchnorm",
+    "gamma": "L3_g",
+    "beta": "L3_be",
+    "mean": "L3_m",
+    "var": "L3_v",
+    "epsilon": 0.001
+  },
+  {
+    "type": "dense",
+    "kernel": "L5_k",
+    "bias": "L5_b",
+    "activation": "relu"
+  },
+  {
+    "type": "batchnorm",
+    "gamma": "L6_g",
+    "beta": "L6_be",
+    "mean": "L6_m",
+    "var": "L6_v",
+    "epsilon": 0.001
+  },
+  {
+    "type": "dense",
+    "kernel": "L8_k",
+    "bias": "L8_b",
+    "activation": "relu"
+  },
+  {
+    "type": "batchnorm",
+    "gamma": "L9_g",
+    "beta": "L9_be",
+    "mean": "L9_m",
+    "var": "L9_v",
+    "epsilon": 0.001
+  },
+  {
+    "type": "dense",
+    "kernel": "L11_k",
+    "bias": "L11_b",
+    "activation": "sigmoid"
+  }
+]

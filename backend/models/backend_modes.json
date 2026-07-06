@@ -1,0 +1,20 @@
+{
+  "modes": [
+    {
+      "id": "lengkap",
+      "weights": "lengkap_weights.npz",
+      "arch": "lengkap_arch.json",
+      "contract": "preprocessing.json",
+      "fixtures": "golden_fixtures.json",
+      "n_features": 56
+    },
+    {
+      "id": "cepat",
+      "weights": "cepat_weights.npz",
+      "arch": "cepat_arch.json",
+      "contract": "preprocessing_fast.json",
+      "fixtures": "golden_fixtures_fast.json",
+      "n_features": 28
+    }
+  ]
+}

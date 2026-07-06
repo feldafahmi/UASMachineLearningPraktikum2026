@@ -1,0 +1,4 @@
+Flask>=3.0
+numpy>=1.24
+# gunicorn is only needed if you run outside cPanel/Passenger (e.g. a VPS):
+# gunicorn>=21.0

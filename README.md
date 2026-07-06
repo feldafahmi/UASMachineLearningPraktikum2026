@@ -1,6 +1,6 @@
 # Klasifikasi Risiko Klaim Pengemudi — MLP vs TabNet-Inspired + Deployment Flutter
 
-**UAS Praktikum Machine Learning 2026 — Kelompok XXX**
+**UAS Praktikum Machine Learning 2026 — Kelompok 9**
 Jalur: **Klasifikasi + Mobile**
 
 Membandingkan **dua metode Deep Learning** (Deep MLP vs **TabNet-Inspired**) pada satu dataset
@@ -92,7 +92,7 @@ seluruh 56 fitur.**
 ## Struktur Proyek
 
 ```
-UAS_KelompokXXX/
+UAS_Kelompok9/
 ├── data/
 │   └── telematics.csv                # dataset asli (100.000 baris, 52 kolom)
 ├── notebooks/
@@ -102,11 +102,23 @@ UAS_KelompokXXX/
 │   └── 04_Feature_Selection.ipynb    # analisis tambahan: ranking fitur (MI+ANOVA) & sweep
 ├── src/
 │   ├── models.py                     # arsitektur MLP & TabNet-Inspired (serializable, TFLite-ready)
-│   └── train_eval.py                 # pipeline lengkap sekali jalan (alternatif notebook)
+│   ├── train_eval.py                 # pipeline lengkap sekali jalan (alternatif notebook)
+│   ├── train_fast_model.py           # latih varian "Mode Cepat" (28 fitur) + manifes modes.json
+│   ├── export_tflite_compat.py       # re-ekspor MLP.keras → MLP.tflite float32 (kompatibel device)
+│   ├── make_golden_fixture.py        # golden fixtures untuk uji korektnes preprocessor Dart
+│   ├── export_weights.py             # dump bobot NumPy untuk backend (tanpa TensorFlow)
+│   └── export_app_performance.py     # hasilkan performance.json untuk tab Model/Dataset app
+├── flutter_app/                      # aplikasi mobile Flutter (inferensi on-device TFLite)
+│   ├── lib/                          # source Dart (ml, data, models, ui)
+│   ├── test/                         # unit test (termasuk golden preprocessor test)
+│   └── assets/model/                 # .tflite + kontrak JSON + fixtures (2 mode)
+├── backend/                          # API Flask (Cloud mode; NumPy-only, tanpa TensorFlow)
+│   ├── app.py                        # server & endpoint /api/predict
+│   └── models/                       # bobot .npz + kontrak (dihasilkan export_weights.py)
 ├── outputs/
 │   ├── figures/                      # semua grafik hasil
 │   ├── processed/                    # data terproses (dihasilkan notebook 01)
-│   └── models/                       # .keras, .tflite, metrics.json, preprocessing.json
+│   └── models/                       # .keras, .tflite, metrics.json, preprocessing.json, modes.json
 ├── requirements.txt
 └── README.md
 ```
@@ -123,19 +135,63 @@ jupyter notebook   # jalankan 01 -> 02 -> 03
 
 # Opsi B — pipeline sekali jalan (regenerasi semua grafik + model + tflite)
 python src/train_eval.py
+
+# Opsi C — smoke run cepat (sampel 6k baris, 3 epoch) untuk validasi pipeline end-to-end
+SMOKE=1 python src/train_eval.py
 ```
 
 > Catatan: `train_eval.py` melatih ulang dari awal, sehingga angkanya bisa berbeda tipis dari
 > output notebook (variasi wajar training DL; SEED sudah di-set). Notebook adalah sumber acuan hasil.
 
+### Regenerasi aset deployment (setelah retraining)
+
+Jalankan berurutan agar aset mobile & backend sinkron dengan model terbaru:
+
+```bash
+python src/export_tflite_compat.py   # MLP.tflite float32 (kompatibel runtime device)
+python src/make_golden_fixture.py    # golden_fixtures.json untuk uji preprocessor
+python src/train_fast_model.py       # varian "Mode Cepat" + modes.json + copy ke flutter_app/assets
+python src/export_weights.py         # bobot NumPy untuk backend Cloud
+```
+
 ---
 
-## Deployment Flutter
+## Deployment Mobile (Flutter)
 
-Model terbaik (MLP) diekspor ke `outputs/models/MLP.tflite`. File `preprocessing.json` berisi
+Model terbaik (MLP) diekspor ke `.tflite` dan di-*bundle* ke aplikasi Flutter di `flutter_app/`
+untuk **inferensi on-device (luring)**. File `preprocessing.json` menjadi *kontrak deployment*:
 urutan fitur, parameter scaler (mean/scale), mapping kategori, aturan cleaning, dan threshold
 klasifikasi — semua yang dibutuhkan untuk mereplikasi preprocessing di sisi Flutter sebelum inferensi.
 
+**Dua varian model** (dipilih saat runtime, dideklarasikan di `assets/model/modes.json`):
+
+| Mode | Jumlah fitur | Keterangan |
+|---|---|---|
+| **Lengkap** | 56 | akurasi penuh (model utama) |
+| **Cepat** | 28 | fitur terpilih (MI + ANOVA), input lebih ringkas |
+
+**Dua mode inferensi** dengan keluaran identik:
+
+- **On-device** — dijalankan langsung di perangkat via `tflite_flutter` (default, tanpa internet).
+- **Cloud** — mengirim fitur ke backend Flask (`backend/`, NumPy-only) melalui `POST /api/predict`;
+  hasil byte-compatible dengan on-device (diverifikasi terhadap golden fixtures).
+
+**Jaminan korektnes:** `flutter_app/test/golden_preprocessor_test.dart` memastikan preprocessor
+Dart mereproduksi vektor Python dalam toleransi 1×10⁻⁴.
+
+```bash
+# Aplikasi mobile
+cd flutter_app && flutter pub get && flutter test   # uji (tanpa device)
+flutter run                                          # butuh device/emulator Android
+
+# Backend Cloud (opsional)
+pip install -r backend/requirements.txt && python backend/app.py   # http://localhost:5000
+```
+
+Detail lebih lanjut: [`flutter_app/README.md`](flutter_app/README.md) dan [`backend/README.md`](backend/README.md).
+
 ---
 
-*GitHub: (isi link repo di sini)*
+Kelompok 01: 
+1. Faisal Akbar / 187241107
+2. Muhammad Felda Fahmi / 187241107

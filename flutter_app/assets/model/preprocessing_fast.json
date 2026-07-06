@@ -1,0 +1,137 @@
+{
+  "feature_order": [
+    "Duration",
+    "Insured.age",
+    "Car.age",
+    "Credit.score",
+    "Annual.miles.drive",
+    "Years.noclaims",
+    "Annual.pct.driven",
+    "Total.miles.driven",
+    "Pct.drive.thr",
+    "Pct.drive.2hrs",
+    "Pct.drive.3hrs",
+    "Pct.drive.rush pm",
+    "Avgdays.week",
+    "Brake.06miles",
+    "Brake.08miles",
+    "Brake.09miles",
+    "Left.turn.intensity08",
+    "Left.turn.intensity09",
+    "Left.turn.intensity10",
+    "Left.turn.intensity11",
+    "Left.turn.intensity12",
+    "Insured.sex_Female",
+    "Insured.sex_Male",
+    "Marital_Married",
+    "Marital_Single",
+    "Car.use_Commute",
+    "Car.use_Private",
+    "Region_Urban"
+  ],
+  "numeric_features": [
+    "Duration",
+    "Insured.age",
+    "Car.age",
+    "Credit.score",
+    "Annual.miles.drive",
+    "Years.noclaims",
+    "Annual.pct.driven",
+    "Total.miles.driven",
+    "Pct.drive.thr",
+    "Pct.drive.2hrs",
+    "Pct.drive.3hrs",
+    "Pct.drive.rush pm",
+    "Avgdays.week",
+    "Brake.06miles",
+    "Brake.08miles",
+    "Brake.09miles",
+    "Left.turn.intensity08",
+    "Left.turn.intensity09",
+    "Left.turn.intensity10",
+    "Left.turn.intensity11",
+    "Left.turn.intensity12"
+  ],
+  "categorical_onehot": [
+    "Insured.sex_Female",
+    "Insured.sex_Male",
+    "Marital_Married",
+    "Marital_Single",
+    "Car.use_Commute",
+    "Car.use_Private",
+    "Region_Urban"
+  ],
+  "scaler_mean": {
+    "Duration": 314.3642142857143,
+    "Insured.age": 51.398671428571426,
+    "Car.age": 5.654257142857142,
+    "Credit.score": 800.9005857142857,
+    "Annual.miles.drive": 9135.797712050955,
+    "Years.noclaims": 28.861957142857143,
+    "Annual.pct.driven": 0.5025832457554793,
+    "Total.miles.driven": 4837.575955333231,
+    "Pct.drive.thr": 0.15295884563448117,
+    "Pct.drive.2hrs": 0.003906455378929916,
+    "Pct.drive.3hrs": 0.000864660093356143,
+    "Pct.drive.rush pm": 0.13744513002739966,
+    "Avgdays.week": 5.529953086301472,
+    "Brake.06miles": 83.82118571428572,
+    "Brake.08miles": 9.60282857142857,
+    "Brake.09miles": 3.1026285714285713,
+    "Left.turn.intensity08": 947.9875857142857,
+    "Left.turn.intensity09": 748.0937,
+    "Left.turn.intensity10": 578.0726,
+    "Left.turn.intensity11": 510.98935714285716,
+    "Left.turn.intensity12": 469.0421
+  },
+  "scaler_scale": {
+    "Duration": 79.6630404854262,
+    "Insured.age": 15.470411055783163,
+    "Car.age": 4.041771767380221,
+    "Credit.score": 83.57049574854118,
+    "Annual.miles.drive": 3841.0926010663384,
+    "Years.noclaims": 16.130113404911516,
+    "Annual.pct.driven": 0.299225616044893,
+    "Total.miles.driven": 4562.063256078554,
+    "Pct.drive.thr": 0.044720710291794384,
+    "Pct.drive.2hrs": 0.00787954672273822,
+    "Pct.drive.3hrs": 0.0039720532098429335,
+    "Pct.drive.rush pm": 0.07013533974055035,
+    "Avgdays.week": 1.2510006825700868,
+    "Brake.06miles": 80.27414392314677,
+    "Brake.08miles": 18.20144807423804,
+    "Brake.09miles": 12.864155469666679,
+    "Left.turn.intensity08": 16640.889749757207,
+    "Left.turn.intensity09": 15952.715347933012,
+    "Left.turn.intensity10": 14935.422139698174,
+    "Left.turn.intensity11": 14427.35845553711,
+    "Left.turn.intensity12": 13946.403428198628
+  },
+  "categorical_values": {
+    "Car.use": [
+      "Commercial",
+      "Commute",
+      "Farmer",
+      "Private"
+    ],
+    "Insured.sex": [
+      "Female",
+      "Male"
+    ],
+    "Marital": [
+      "Married",
+      "Single"
+    ],
+    "Region": [
+      "Rural",
+      "Urban"
+    ]
+  },
+  "cleaning_rules": {
+    "Car.age": "clip negatif ke 0"
+  },
+  "best_model": "MLP_fast",
+  "thresholds": {
+    "MLP_fast": 0.8302148580551147
+  }
+}
